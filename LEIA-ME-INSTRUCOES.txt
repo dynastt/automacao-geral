@@ -1,0 +1,45 @@
+══════════════════════════════════════════════════════
+  MAGALU SUITE — PATCH v2 (Confirma ABA)
+══════════════════════════════════════════════════════
+
+O QUE MUDOU NESSA VERSÃO
+──────────────────────────────────────────────────────
+  1. content.js → SHEETS_URL atualizado pro novo link da planilha
+  2. confirma_aba.gs → nome das abas corrigido:
+       [ABA] CONFIRMACOES  →  [ABA] Status
+       [ABA] ARQUIVADAS    →  [ABA] Arquivadas
+
+  POR QUE TAVA QUEBRANDO:
+  A planilha nova tem a aba chamada "[ABA] Status" mas o script
+  procurava por "[ABA] CONFIRMACOES" — não achava, criava uma
+  aba nova vazia, e gravava lá. Por isso na aba "[ABA] Status"
+  não aparecia nada, mesmo o log dizendo "registrado".
+
+══════════════════════════════════════════════════════
+PASSO A PASSO
+──────────────────────────────────────────────────────
+
+  APPS SCRIPT (fazer PRIMEIRO):
+  1. Abre a nova planilha
+  2. Extensões → Apps Script
+  3. Abre o arquivo do confirma_aba → Ctrl+A → cola confirma_aba.gs
+  4. Salva → Implantar → Gerenciar implantações
+  5. Clica no lápis → "Nova versão" → Implantar
+     ⚠️  SEM NOVO DEPLOY O CÓDIGO ANTIGO CONTINUA RODANDO
+
+  EXTENSÃO (depois do Apps Script):
+  1. Substitui o content.js na pasta da extensão
+  2. chrome://extensions → ⟳ atualizar a extensão
+  3. Abre o site e verifica os logs do Confirma ABA
+
+  RESULTADO ESPERADO NOS LOGS:
+  ✓ Carga #4109 stockCd recebido: 1 CDs
+  ✓ Carga #4109 — enviando 1 CD(s) ao Sheets
+  ✓ Carga #4109 registrada (X linha(s))   ← agora com número real
+
+══════════════════════════════════════════════════════
+SOBRE A PLANILHA ANTIGA
+──────────────────────────────────────────────────────
+  Os outros scripts (descarte, emails_expedicao) continuam
+  apontando pra planilha antiga — não mexa neles por ora.
+  Só o Confirma ABA foi migrado pra planilha nova.
